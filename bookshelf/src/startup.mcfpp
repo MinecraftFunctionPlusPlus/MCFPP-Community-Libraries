@@ -1,0 +1,8 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+@Load
+func loadBookshelf() {
+    /function #community.bookshelf:load
+}

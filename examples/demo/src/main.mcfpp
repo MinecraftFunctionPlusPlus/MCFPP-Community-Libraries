@@ -1,0 +1,52 @@
+import mcfpp.lang:*
+import community.bookshelf:*
+import community.uuidhex:*
+import community.schedule:*
+
+/// Run with /function demo:main. Inspect the result with /data get storage demo:result.
+@Run
+func main() {
+    /data modify storage demo:result ready set value 0
+    /data modify storage demo:result callback set value 0
+    nbtStorageRef<int>("demo:result", "gcd").set(gcd(84, 30))
+    nbtStorageRef<int>("demo:result", "root").set(isqrt(144))
+    nbtStorageRef<int>("demo:result", "power").set(ipow(3, 5))
+    nbtStorageRef<int>("demo:result", "fact").set(factorial(6))
+    nbtStorageRef<int>("demo:result", "mask").set(bitAnd(13, 7))
+    nbtStorageRef<int>("demo:result", "union").set(bitOr(12, 3))
+    nbtStorageRef<int>("demo:result", "xor").set(bitXor(9, 3))
+    nbtStorageRef<int>("demo:result", "inverse").set(bitNot(0))
+    nbtStorageRef<int>("demo:result", "count").set(bitCount(13))
+    nbtStorageRef<int>("demo:result", "bits").set(bitLength(13))
+    var packed = rgb(18, 52, 86)
+    nbtStorageRef<int>("demo:result", "packed").set(packed)
+    nbtStorageRef<string>("demo:result", "hex").set(colorHex(packed))
+    nbtStorageRef<string>("demo:result", "upper").set(upperCase("Mcfpp"))
+    nbtStorageRef<string>("demo:result", "lower").set(lowerCase("Vanilla"))
+    nbtStorageRef<string>("demo:result", "reverse").set(reverseString("abcd"))
+    nbtStorageRef<string>("demo:result", "empty").set(reverseString(""))
+    nbtStorageRef<int>("demo:result", "unsupportedPower").set(ipow(2, 32))
+    nbtStorageRef<int>("demo:result", "die").set(randomInt(1, 6))
+    afterTicks(5, "data modify storage demo:result ready set value 1")
+    afterFunction(5, "demo:on_delay")
+}
+
+@Run
+func delayed() {
+    /data modify storage demo:result callback set value 1
+}
+
+/// Run as an entity. The second conversion uses a known NBT UUID.
+@Run
+func entityInfo() {
+    nbtStorageRef<string>("demo:result", "executor").set(executorUuid())
+    nbtStorageRef<string>("demo:result", "known").set(uuidFromInts(0, 0, 0, 42))
+}
+
+/// Run as a player.
+@Run
+func playerInfo() {
+    nbtStorageRef<int>("demo:result", "xp").set(totalXp())
+    nbtStorageRef<int>("demo:result", "cost").set(xpForLevel())
+    nbtStorageRef<int>("demo:result", "remaining").set(xpToNextLevel())
+}

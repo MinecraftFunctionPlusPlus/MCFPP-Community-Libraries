@@ -1,0 +1,12 @@
+schema = 1
+name = "bookshelf"
+namespace = "community.bookshelf"
+version = "26.3"
+sourcePath = "src"
+dataPath = "upstream"
+noDatapack = true
+args = ["-isLib"]
+
+[library]
+coordinate = "io.github.mcbookshelf:bookshelf"
+version = "4.2.1"

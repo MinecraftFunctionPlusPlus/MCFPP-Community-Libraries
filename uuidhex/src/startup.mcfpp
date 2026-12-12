@@ -1,0 +1,8 @@
+namespace community.uuidhex
+
+import mcfpp.lang:*
+
+@Load
+func loadUuidHex() {
+    /function #community.uuidhex:load
+}

@@ -1,0 +1,42 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+func bitCount(n: int): int {
+    scoreRef("$bitwise.bit_count.n", "bs.in").set(n)
+    /function #bs.bitwise:bit_count
+    return scoreRef("$bitwise.bit_count", "bs.out") + 0
+}
+
+func bitLength(n: int): int {
+    scoreRef("$bitwise.bit_length.n", "bs.in").set(n)
+    /function #bs.bitwise:bit_length
+    return scoreRef("$bitwise.bit_length", "bs.out") + 0
+}
+
+func bitNot(n: int): int {
+    scoreRef("$bitwise.not.n", "bs.in").set(n)
+    /function #bs.bitwise:not
+    return scoreRef("$bitwise.not", "bs.out") + 0
+}
+
+func bitAnd(a: int, b: int): int {
+    scoreRef("$bitwise.and.a", "bs.in").set(a)
+    scoreRef("$bitwise.and.b", "bs.in").set(b)
+    /function #bs.bitwise:and
+    return scoreRef("$bitwise.and", "bs.out") + 0
+}
+
+func bitOr(a: int, b: int): int {
+    scoreRef("$bitwise.or.a", "bs.in").set(a)
+    scoreRef("$bitwise.or.b", "bs.in").set(b)
+    /function #bs.bitwise:or
+    return scoreRef("$bitwise.or", "bs.out") + 0
+}
+
+func bitXor(a: int, b: int): int {
+    scoreRef("$bitwise.xor.a", "bs.in").set(a)
+    scoreRef("$bitwise.xor.b", "bs.in").set(b)
+    /function #bs.bitwise:xor
+    return scoreRef("$bitwise.xor", "bs.out") + 0
+}

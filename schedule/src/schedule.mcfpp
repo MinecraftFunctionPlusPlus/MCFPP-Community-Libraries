@@ -1,0 +1,35 @@
+namespace community.schedule
+
+import mcfpp.lang:*
+
+/// Schedule a command without a leading slash in the current execution context.
+func afterTicks(ticks: int, command: string) {
+    scheduleCommand(ticks, command, "discard")
+}
+
+/// Schedule an exported function. Pass its full Minecraft ID.
+func afterFunction(ticks: int, @Resource("function") id: string) {
+    afterTicks(ticks, "function ".contact(id))
+}
+
+/// If the player signs out, wait until their next login to run an overdue task.
+func afterLoginDelay(ticks: int, command: string) {
+    scheduleCommand(ticks, command, "delay")
+}
+
+/// Count only ticks during which the player is online.
+func afterOnlineTicks(ticks: int, command: string) {
+    scheduleCommand(ticks, command, "pause")
+}
+
+/// Policy is discard, by_server, delay or pause. The latter two require a player.
+func scheduleCommand(ticks: int, command: string, policy: string) {
+    if (ticks > 0) {
+        /data modify storage dah.sch:new new set value {}
+        nbtStorageRef<string>("dah.sch:new", "new.offline").set(policy)
+        nbtStorageRef<int>("dah.sch:new", "new.time").set(ticks)
+        nbtStorageRef<string>("dah.sch:new", "new.run").set(command)
+        /function dah.sch:new
+        /data remove storage dah.sch:new new
+    }
+}

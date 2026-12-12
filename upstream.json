@@ -1,0 +1,50 @@
+{
+  "bs-math.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.math-26.3-v4.2.1.zip",
+    "sha256": "4aa7cc083344d6e63e73ca96a0310f2e903987baaf7f4e92e68f5e13c7b757ee"
+  },
+  "bs-color.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.color-26.3-v4.2.1.zip",
+    "sha256": "c0b785a7aca506b048e784ce69478690beec797db79863b72d85b3e2f817c51f"
+  },
+  "bs-bitwise.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.bitwise-26.3-v4.2.1.zip",
+    "sha256": "8bac31613760845a00221959fde67ba74338d280f714c5599cd5f1b4e93e62cc"
+  },
+  "bs-string.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.string-26.3-v4.2.1.zip",
+    "sha256": "e5e4f221b6e044393efd6eec7d81e8a12b2458ef6a5868b37c6ca97ec47c8f92"
+  },
+  "bs-random.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.random-26.3-v4.2.1.zip",
+    "sha256": "5515765c768a7e75451bab420c429235ab8dde491c4321ec815652648a33cd12"
+  },
+  "bs-xp.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.xp-26.3-v4.2.1.zip",
+    "sha256": "f71730f47531f552aa7f67e2727a248ebb0bdff4b621273ef94eae86e71645a3"
+  },
+  "bs-log.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bs.log-26.3-v4.2.1.zip",
+    "sha256": "cccd4b9e432fe2a06d0e8c55803bf90d4b8ada5a20c5f5adb7924022d2d1aea4"
+  },
+  "bs-license.txt": {
+    "url": "https://raw.githubusercontent.com/mcbookshelf/bookshelf/v4.2.1/LICENSE",
+    "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+  },
+  "load-license.txt": {
+    "url": "https://raw.githubusercontent.com/LanternMC/load/master/LICENSE",
+    "sha256": "7500ae02665cfbfc175fd7a0189036fcceeccdef8b887116849078b33b813220"
+  },
+  "uuid-hex.zip": {
+    "url": "https://cdn.modrinth.com/data/NTytbDfB/versions/WCkrAWw6/UUID-Hex.zip",
+    "sha256": "54674d564360f81ee4e9d2b4e1db04d36211c91b88453225b2c531e8cf26c909"
+  },
+  "better-schedule.zip": {
+    "url": "https://cdn.modrinth.com/data/2WdgXp6p/versions/T5nP4r4Q/D-Better-Schedule.v1.4.zip",
+    "sha256": "73252231ed26617c81379ec41cc5c779897d1d3d5584eb9f91acf6b5fa726283"
+  },
+  "bookshelf-suite.zip": {
+    "url": "https://github.com/mcbookshelf/bookshelf/releases/download/v4.2.1/bookshelf-suite-26.3-v4.2.1.zip",
+    "sha256": "57e88c7d69d63968fd885f50b92b0bfaf82c4dc83782db3f5b5e5f70940ade8b"
+  }
+}

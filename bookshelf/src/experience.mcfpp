@@ -1,0 +1,24 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+/// Run as a player. Returns zero without a player executor.
+func totalXp(): int {
+    /scoreboard players set $xp.get_total_points bs.out 0
+    /execute if entity @s[type=player] run function #bs.xp:get_total_points
+    return scoreRef("$xp.get_total_points", "bs.out") + 0
+}
+
+/// Run as a player. Returns zero without a player executor.
+func xpForLevel(): int {
+    /scoreboard players set $xp.get_max_points bs.out 0
+    /execute if entity @s[type=player] run function #bs.xp:get_max_points
+    return scoreRef("$xp.get_max_points", "bs.out") + 0
+}
+
+/// Run as a player. Returns zero without a player executor.
+func xpToNextLevel(): int {
+    /scoreboard players set $xp.get_remaining_points bs.out 0
+    /execute if entity @s[type=player] run function #bs.xp:get_remaining_points
+    return scoreRef("$xp.get_remaining_points", "bs.out") + 0
+}

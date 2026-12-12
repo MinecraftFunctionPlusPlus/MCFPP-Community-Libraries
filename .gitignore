@@ -1,0 +1,7 @@
+build/
+.mcfpp/
+mcfpp.lock
+__pycache__/
+.idea/
+.vscode/
+*.log

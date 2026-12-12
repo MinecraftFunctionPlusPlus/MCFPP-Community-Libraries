@@ -1,0 +1,12 @@
+schema = 1
+name = "uuidhex"
+namespace = "community.uuidhex"
+version = "26.3"
+sourcePath = "src"
+dataPath = "upstream"
+noDatapack = true
+args = ["-isLib"]
+
+[library]
+coordinate = "io.github.cjdevz:uuid-hex"
+version = "1.4.0"

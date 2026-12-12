@@ -1,0 +1,36 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+/// Greatest common divisor of two nonnegative integers.
+func gcd(a: int, b: int): int {
+    if (a < 0 || b < 0) { return 0 }
+    if (b == 0) { return a }
+    scoreRef("$math.gcd.a", "bs.in").set(a)
+    scoreRef("$math.gcd.b", "bs.in").set(b)
+    /function #bs.math:gcd
+    return scoreRef("$math.gcd", "bs.out") + 0
+}
+
+func isqrt(x: int): int {
+    if (x < 0) { return 0 }
+    scoreRef("$math.isqrt.x", "bs.in").set(x)
+    /function #bs.math:isqrt
+    return scoreRef("$math.isqrt", "bs.out") + 0
+}
+
+/// Bookshelf evaluates the five low exponent bits. Reject exponents outside 0..31.
+func ipow(x: int, y: int): int {
+    if (y < 0 || y > 31) { return 0 }
+    scoreRef("$math.ipow.x", "bs.in").set(x)
+    scoreRef("$math.ipow.y", "bs.in").set(y)
+    /function #bs.math:ipow
+    return scoreRef("$math.ipow", "bs.out") + 0
+}
+
+func factorial(n: int): int {
+    if (n < 0 || n > 12) { return 0 }
+    scoreRef("$math.factorial.n", "bs.in").set(n)
+    /function #bs.math:factorial
+    return scoreRef("$math.factorial", "bs.out") + 0
+}

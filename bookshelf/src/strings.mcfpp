@@ -1,0 +1,36 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+func upperCase(input: string): string {
+    if (input == "") { return "" }
+    /data modify storage bs:in string.upper set value {}
+    nbtStorageRef<string>("bs:in", "string.upper.str").set(input)
+    /data remove storage bs:out string.upper
+    /function #bs.string:upper
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage bs:out string.upper
+    return result
+}
+
+func lowerCase(input: string): string {
+    if (input == "") { return "" }
+    /data modify storage bs:in string.lower set value {}
+    nbtStorageRef<string>("bs:in", "string.lower.str").set(input)
+    /data remove storage bs:out string.lower
+    /function #bs.string:lower
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage bs:out string.lower
+    return result
+}
+
+func reverseString(input: string): string {
+    if (input == "") { return "" }
+    /data modify storage bs:in string.reverse set value {}
+    nbtStorageRef<string>("bs:in", "string.reverse.str").set(input)
+    /data remove storage bs:out string.reverse
+    /function #bs.string:reverse
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage bs:out string.reverse
+    return result
+}

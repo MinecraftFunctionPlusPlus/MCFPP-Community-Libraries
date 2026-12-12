@@ -1,0 +1,22 @@
+namespace community.uuidhex
+
+import mcfpp.lang:*
+
+/// Return the current entity's UUID with hyphens, or an empty string without an entity.
+func executorUuid(): string {
+    /data remove storage uuid:out plain
+    /execute if entity @s run function uuid:_
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage uuid:out plain
+    return result
+}
+
+/// Convert the four signed words of an NBT UUID, in order. Requires an entity executor.
+func uuidFromInts(a: int, b: int, c: int, d: int): string {
+    /data remove storage uuid:out plain
+    /data modify storage uuid:in UUID set value [I;${a},${b},${c},${d}]
+    /execute if entity @s run function uuid:convert
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage uuid:out plain
+    return result
+}

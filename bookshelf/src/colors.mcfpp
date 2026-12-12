@@ -1,0 +1,19 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+/// Pack three channels in 0..255 into 0xRRGGBB. Out-of-range channels return -1.
+func rgb(red: int, green: int, blue: int): int {
+    if (red < 0 || red > 255 || green < 0 || green > 255 || blue < 0 || blue > 255) { return -1 }
+    /function #bs.color:rgb_to_int {color:[${red},${green},${blue}]}
+    return scoreRef("$color.rgb_to_int", "bs.out") + 0
+}
+
+/// Format a packed 24-bit color, including its leading #.
+func colorHex(color: int): string {
+    if (color < 0 || color > 16777215) { return "" }
+    /function #bs.color:int_to_hex {color:${color}}
+    external result: string = ""
+    /data modify storage mcfpp:system stack_frame[0].result set from storage bs:out color.int_to_hex
+    return result
+}

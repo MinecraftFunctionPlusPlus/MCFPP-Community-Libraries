@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "mni": [],
+  "mcfpp": {
+    "io.github.mcbookshelf:bookshelf": "4.2.1",
+    "io.github.cjdevz:uuid-hex": "1.4.0",
+    "io.github.dahesor:d-better-schedule": "1.4.0"
+  }
+}

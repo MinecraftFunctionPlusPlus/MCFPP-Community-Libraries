@@ -1,0 +1,12 @@
+schema = 1
+name = "schedule"
+namespace = "community.schedule"
+version = "26.3"
+sourcePath = "src"
+dataPath = "upstream"
+noDatapack = true
+args = ["-isLib"]
+
+[library]
+coordinate = "io.github.dahesor:d-better-schedule"
+version = "1.4.0"

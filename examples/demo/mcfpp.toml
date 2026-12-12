@@ -1,0 +1,9 @@
+schema = 1
+name = "community"
+namespace = "demo"
+version = "26.3"
+sourcePath = "src"
+noMcLib = true
+
+[entrypoints]
+"demo:on_delay" = "demo:delayed"

@@ -1,0 +1,11 @@
+namespace community.bookshelf
+
+import mcfpp.lang:*
+
+/// Sample a closed interval. Equal, reversed or unsupported ranges return low.
+func randomInt(low: int, high: int): int {
+    if (low >= high) { return low }
+    scoreRef("$random.uniform", "bs.out").set(low)
+    /function #bs.random:uniform {min:${low},max:${high}}
+    return scoreRef("$random.uniform", "bs.out") + 0
+}

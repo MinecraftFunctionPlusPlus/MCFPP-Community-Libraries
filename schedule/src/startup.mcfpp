@@ -1,0 +1,13 @@
+namespace community.schedule
+
+import mcfpp.lang:*
+
+@Load
+func loadSchedule() {
+    /function #community.schedule:load
+}
+
+@Tick
+func tickSchedule() {
+    /function #community.schedule:tick
+}
