@@ -89,6 +89,7 @@ class Library:
         self.title, self.repo, self.author, self.key, self.license = PROJECTS[name]
         self.id = self.config["library"]["coordinate"]
         self.version = self.config["library"]["version"]
+        self.upstream_version = self.version.split("-mcfpp.", 1)[0]
         self.group, self.artifact = self.id.split(":")
         if self.id != "io.github." + self.repo.lower().replace("/", ":"):
             raise ValueError("Coordinates must match upstream repository")
@@ -96,6 +97,8 @@ class Library:
         self.base = f"{self.artifact}-{self.version}"
         self.directory = Path(*self.group.split(".")) / self.artifact / self.version
         self.namespace = self.config["namespace"]
+        if self.namespace != self.group:
+            raise ValueError(f"MCFPP namespace must match the Maven group {self.group}")
 
     def prepare(self, offline):
         origin = f"{self.title} by {self.author}\nhttps://github.com/{self.repo}\n{self.license}\n"
@@ -104,7 +107,7 @@ class Library:
         if self.name == "bookshelf":
             notices["mpl.txt"] = fetch("bs-license.txt", offline)
             notices["load.txt"] = fetch("load-license.txt", offline)
-            origin += (f"Copyright (c) 2026 Gunivers\nhttps://github.com/{self.repo}/tree/v{self.version}\n"
+            origin += (f"Copyright (c) 2026 Gunivers\nhttps://github.com/{self.repo}/tree/v{self.upstream_version}\n"
                        "Bookshelf sources in data/ are under MPL-2.0. Lantern Load (data/load) is under 0BSD.\n"
                        "Copyright (c) 2020-2021 Lue, https://github.com/LanternMC/load\n")
             names = [k for k in LOCK if k.startswith("bs-") and k.endswith(".zip")]

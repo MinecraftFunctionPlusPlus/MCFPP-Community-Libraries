@@ -1,6 +1,6 @@
 schema = 1
 name = "bookshelf"
-namespace = "community.bookshelf"
+namespace = "io.github.mcbookshelf"
 version = "26.3"
 sourcePath = "src"
 dataPath = "upstream"
@@ -9,4 +9,4 @@ args = ["-isLib"]
 
 [library]
 coordinate = "io.github.mcbookshelf:bookshelf"
-version = "4.2.1"
+version = "4.2.1-mcfpp.1"

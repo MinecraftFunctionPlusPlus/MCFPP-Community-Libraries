@@ -1,8 +1,8 @@
-namespace community.bookshelf
+namespace io.github.mcbookshelf
 
 import mcfpp.lang:*
 
 @Load
 func loadBookshelf() {
-    /function #community.bookshelf:load
+    /function #io.github.mcbookshelf:load
 }

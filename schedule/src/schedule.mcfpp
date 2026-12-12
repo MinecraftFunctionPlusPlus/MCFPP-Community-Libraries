@@ -1,4 +1,4 @@
-namespace community.schedule
+namespace io.github.dahesor
 
 import mcfpp.lang:*
 

@@ -1,8 +1,8 @@
-namespace community.uuidhex
+namespace io.github.cjdevz
 
 import mcfpp.lang:*
 
 @Load
 func loadUuidHex() {
-    /function #community.uuidhex:load
+    /function #io.github.cjdevz:load
 }

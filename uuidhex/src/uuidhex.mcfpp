@@ -1,4 +1,4 @@
-namespace community.uuidhex
+namespace io.github.cjdevz
 
 import mcfpp.lang:*
 

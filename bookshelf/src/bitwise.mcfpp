@@ -1,4 +1,4 @@
-namespace community.bookshelf
+namespace io.github.mcbookshelf
 
 import mcfpp.lang:*
 

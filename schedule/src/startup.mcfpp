@@ -1,13 +1,13 @@
-namespace community.schedule
+namespace io.github.dahesor
 
 import mcfpp.lang:*
 
 @Load
 func loadSchedule() {
-    /function #community.schedule:load
+    /function #io.github.dahesor:load
 }
 
 @Tick
 func tickSchedule() {
-    /function #community.schedule:tick
+    /function #io.github.dahesor:tick
 }

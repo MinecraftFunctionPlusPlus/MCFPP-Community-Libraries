@@ -1,7 +1,7 @@
 import mcfpp.lang:*
-import community.bookshelf:*
-import community.uuidhex:*
-import community.schedule:*
+import io.github.mcbookshelf:*
+import io.github.cjdevz:*
+import io.github.dahesor:*
 
 /// Run with /function demo:main. Inspect the result with /data get storage demo:result.
 @Run

@@ -46,12 +46,18 @@ def verify(jar, remote, add):
     required = ["demo/function/main.mcfunction", "demo/function/on_delay.mcfunction",
                 "bs.math/tags/function/gcd.json", "uuid/function/convert.mcfunction",
                 "dah.sch/function/new.mcfunction", "dah.sch/advancement/new_player.json"]
+    imports = (project / "src/main.mcfpp").read_text(encoding="utf-8").splitlines()
     for lib in libs:
         required += [f"{lib.namespace}/licenses/{name}.txt" for name in ("bindings", "notice")]
-    for event, count in [("load", 3), ("tick", 1)]:
+        required.append(f"{lib.namespace}/tags/function/load.json")
+        if f"import {lib.group}:*" not in imports:
+            raise ValueError(f"Missing group import for {lib.id}")
+    for event in ("load", "tick"):
         tag = json.loads((data / f"minecraft/tags/function/{event}.json").read_bytes())
         print(event, tag["values"])
-        if len(tag["values"]) < count:
+        owners = {ref.split(":")[0] for ref in tag["values"] if isinstance(ref, str)}
+        expected = {lib.group for lib in libs if event == "load" or lib.name == "schedule"}
+        if not expected <= owners:
             raise ValueError(f"Missing {event} callbacks")
     missing = [p for p in required if not (data / p).is_file()]
     if missing:

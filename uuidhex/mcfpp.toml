@@ -1,6 +1,6 @@
 schema = 1
 name = "uuidhex"
-namespace = "community.uuidhex"
+namespace = "io.github.cjdevz"
 version = "26.3"
 sourcePath = "src"
 dataPath = "upstream"
@@ -9,4 +9,4 @@ args = ["-isLib"]
 
 [library]
 coordinate = "io.github.cjdevz:uuid-hex"
-version = "1.4.0"
+version = "1.4.0-mcfpp.1"
